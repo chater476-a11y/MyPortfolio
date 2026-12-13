@@ -218,6 +218,15 @@ footer ul a:hover{color:var(--cyan)}
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
+
+/* Poster animation */
+.poster-frame{animation:posterFloat 5s ease-in-out infinite;will-change:transform}
+.poster-frame img{animation:posterGlow 5s ease-in-out infinite}
+.poster-tag{animation:posterTag 5s ease-in-out infinite}
+@keyframes posterFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-12px) rotate(-.6deg)}}
+@keyframes posterGlow{0%,100%{box-shadow:0 24px 55px rgba(0,45,110,.16)}50%{box-shadow:0 34px 70px rgba(0,110,220,.35)}}
+@keyframes posterTag{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.poster-frame,.poster-frame img,.poster-tag{animation:none}}
 </style>
 </head>
 <body>

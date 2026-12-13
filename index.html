@@ -227,6 +227,12 @@ footer ul a:hover{color:var(--cyan)}
 @keyframes posterGlow{0%,100%{box-shadow:0 24px 55px rgba(0,45,110,.16)}50%{box-shadow:0 34px 70px rgba(0,110,220,.35)}}
 @keyframes posterTag{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.poster-frame,.poster-frame img,.poster-tag{animation:none}}
+
+/* Services heading right-to-left animation */
+#services{overflow:hidden}
+#services .sec-head{animation:slideRightLeft 4s ease-in-out infinite alternate;will-change:transform}
+@keyframes slideRightLeft{from{transform:translateX(70px)}to{transform:translateX(-70px)}}
+@media (prefers-reduced-motion:reduce){#services .sec-head{animation:none}}
 </style>
 </head>
 <body>

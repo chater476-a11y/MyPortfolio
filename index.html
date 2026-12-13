@@ -235,6 +235,11 @@ footer ul a:hover{color:var(--cyan)}
 @media (prefers-reduced-motion:reduce){#services .sec-head{animation:none}}
 
 .service-photo{width:calc(100% + 44px);max-width:none;margin:-24px -22px 16px;height:160px;object-fit:cover;border-radius:16px 16px 0 0}
+
+/* Why / Order headings right-to-left animation */
+#why,#order{overflow:hidden}
+#why .sec-head,#order .sec-head{animation:slideRightLeft 4s ease-in-out infinite alternate;will-change:transform}
+@media (prefers-reduced-motion:reduce){#why .sec-head,#order .sec-head{animation:none}}
 </style>
 </head>
 <body>

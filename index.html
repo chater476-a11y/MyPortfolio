@@ -240,6 +240,19 @@ footer ul a:hover{color:var(--cyan)}
 #why,#order{overflow:hidden}
 #why .sec-head,#order .sec-head{animation:slideRightLeft 4s ease-in-out infinite alternate;will-change:transform}
 @media (prefers-reduced-motion:reduce){#why .sec-head,#order .sec-head{animation:none}}
+
+/* Message option */
+.msg-btn{position:fixed;left:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:71;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(92deg,#05070a,#006bd1);color:#fff;border:0;border-radius:999px;padding:13px 20px;font-family:"Montserrat",sans-serif;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 14px 34px rgba(0,80,180,.35)}
+.msg-btn:hover{transform:translateY(-2px)}
+.msg-panel{position:fixed;left:18px;bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:72;width:min(340px,calc(100vw - 36px));background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,45,110,.28);padding:20px;display:none}
+.msg-panel.open{display:block}
+.msg-panel h3{margin:0 0 4px;font-size:18px}
+.msg-panel p{margin:0 0 14px;color:#5b6b7f;font-size:13.5px}
+.msg-panel label{display:block;font-weight:700;font-size:13px;margin:10px 0 5px}
+.msg-panel input,.msg-panel textarea{width:100%;box-sizing:border-box;border:1.5px solid #d7e5f2;border-radius:12px;padding:11px 12px;font:inherit;font-size:14.5px}
+.msg-panel textarea{min-height:84px;resize:vertical}
+.msg-send{width:100%;margin-top:14px;background:#22c15e;color:#fff;border:0;border-radius:12px;padding:13px;font-family:"Montserrat",sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.msg-close{position:absolute;top:10px;right:14px;background:none;border:0;font-size:22px;cursor:pointer;color:#5b6b7f}
 </style>
 </head>
 <body>
@@ -555,6 +568,37 @@ document.getElementById('order-form').addEventListener('submit', function (e) {
   window.open('https://wa.me/923333355132?text=' + encodeURIComponent(text), '_blank');
   document.getElementById('successMsg').style.display = 'block';
 });
+</script>
+
+<button class="msg-btn" id="msgBtn" type="button" aria-haspopup="dialog">💬 Message</button>
+<div class="msg-panel" id="msgPanel" role="dialog" aria-label="Send a message">
+  <button class="msg-close" id="msgClose" type="button" aria-label="Close">×</button>
+  <h3>Send a Message</h3>
+  <p>Write your message here and press Send. No WhatsApp or email app needed.</p>
+  <label for="msgName">Your Name</label>
+  <input id="msgName" placeholder="e.g. Ahmed Khan" autocomplete="name"/>
+  <label for="msgText">Your Message *</label>
+  <textarea id="msgText" placeholder="I need a logo design for my shop..."></textarea>
+  <button class="msg-send" id="msgSend" type="button">Send Message →</button>
+  <p id="msgStatus" style="margin:10px 0 0"></p>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('msgBtn'),panel=document.getElementById('msgPanel');
+  btn.addEventListener('click',function(){panel.classList.toggle('open');});
+  document.getElementById('msgClose').addEventListener('click',function(){panel.classList.remove('open');});
+  document.getElementById('msgSend').addEventListener('click',function(){
+    var name=document.getElementById('msgName').value.trim();
+    var text=document.getElementById('msgText').value.trim();
+    if(!text){document.getElementById('msgText').focus();return;}
+    var status=document.getElementById('msgStatus');
+    status.textContent='Sending...';
+    fetch('https://formsubmit.co/ajax/chater476@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:name||'Website visitor',message:text,_subject:'New message from chatarbhuj.cv'})})
+    .then(function(r){return r.json();})
+    .then(function(){status.textContent='✅ Message sent! We will reply soon.';document.getElementById('msgText').value='';})
+    .catch(function(){status.textContent='Message could not be sent. Please try again.';});
+  });
+})();
 </script>
 </body>
 </html>

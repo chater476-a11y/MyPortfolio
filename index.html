@@ -257,6 +257,11 @@ footer ul a:hover{color:var(--cyan)}
 .service .order-row{display:flex;flex-wrap:wrap;gap:8px 18px}
 .service a.order-email{font-family:"Montserrat";font-weight:800;font-size:13.5px;color:#006bd1;display:inline-flex;align-items:center;gap:6px;min-height:0}
 .service a.order-email:hover{color:var(--ink)}
+
+/* Get in Touch pill right-to-left animation */
+#contact{overflow:hidden}
+.contact-intro .pill{display:inline-block;animation:slideRightLeft 4s ease-in-out infinite alternate;will-change:transform}
+@media (prefers-reduced-motion:reduce){.contact-intro .pill{animation:none}}
 </style>
 </head>
 <body>

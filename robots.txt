@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chatarbhuj.cv/sitemap.xml
+Sitemap: https://digitalvector.cv/sitemap.xml

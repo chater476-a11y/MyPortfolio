@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://digitalvector.cv/sitemap.xml
+Sitemap: https://vdigital.weblitex.com/sitemap.xml

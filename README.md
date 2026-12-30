@@ -1,5 +1,6 @@
 # Vector Digital Portfolio
 
-Graphic design portfolio website for Vector Digital.
+Web development and design portfolio website for Vector Digital.
 
-Live domain: https://chatarbhuj.cv
+Live website: https://vdigital.weblitex.com/
+
